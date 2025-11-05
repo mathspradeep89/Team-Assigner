@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Assigner Layout</title>
+    <style>
+        /* Basic page setup */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Main container to create the two-column layout */
+        .container {
+            display: flex;
+            flex-wrap: wrap; /* Allows columns to stack on small screens */
+            gap: 20px;
+        }
+
+        /* Left column for controls and student list */
+        .controls-column {
+            flex: 1; /* Takes up 1 part of the available space */
+            min-width: 320px; /* Ensures it doesn't get too small */
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Right column for the team display */
+        .teams-column {
+            flex: 2; /* Takes up 2 parts of the available space */
+            min-width: 300px;
+        }
+        
+        /* General card style for the boxes */
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* --- Section 1: Select Students --- */
+        .select-students-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .select-students-header h2 {
+            margin: 0;
+            font-size: 1.2em;
+        }
+        
+        .selected-count {
+            font-size: 0.9em;
+            color: #1a73e8;
+            font-weight: 500;
+        }
+
+        /* Style for the student list box */
+        .student-list-box {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 300px; /* Fixed height to show scrolling */
+            overflow-y: auto; /* Adds the scrollbar */
+            padding: 10px;
+            background: #fff;
+        }
+
+        .student-list-box div {
+            padding: 5px;
+            display: block;
+        }
+
+        .student-list-box label {
+            margin-left: 8px;
+            cursor: pointer;
+        }
+        
+        .select-all-box {
+            margin-top: 10px;
+        }
+
+        /* Style for the action buttons */
+        .action-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* Button-specific colors from the screenshot */
+        .btn-assign { background-color: #1a73e8; }
+        .btn-create { background-color: #1e8e3e; }
+        .btn-pdf { background-color: #d91880; }
+        .btn-import { background-color: #5f6368; }
+        .btn-add {
+            background-color: #f26522; /* Orange */
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* --- Section 2: Add Students --- */
+        .add-students-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .add-students-form input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* --- Team box styles (Right Column) --- */
+        .team-box h2 {
+            margin-top: 0;
+            font-size: 1.2em;
+            color: #1a73e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team-box .availability {
+            font-size: 0.8em;
+            font-weight: bold;
+            background-color: #e6f4ea;
+            color: #1e8e3e;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .team-box .no-members {
+            color: #777;
+            font-style: italic;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="controls-column">
+        
+            <div class="card">
+                <div class="select-students-header">
+                    <h2>1. Select Students</h2>
+                    <span class="selected-count">0 Selected</span>
+                </div>
+                
+                <div class="student-list-box">
+                    <div><input type="checkbox" id="s1"><label for="s1">MONISH N</label></div>
+                    <div><input type="checkbox" id="s2"><label for="s2">SMRUDUL P</label></div>
+                    <div><input type="checkbox" id="s3"><label for="s3">MANESH</label></div>
+                    <div><input type="checkbox" id="s4"><label for="s4">MUHAMMED MUHSIN</label></div>
+                    <div><input type="checkbox" id="s5"><label for="s5">MUTHAMIL K</label></div>
+                    <div><input type="checkbox" id="s6"><label for="s6">NAKUL M</label></div>
+                    <div><input type="checkbox" id="s7"><label for="s7">NANDHINI L</label></div>
+                    <div><input type="checkbox" id="s8"><label for="s8">NANDHUJA B</label></div>
+                    <div><input type="checkbox" id="s9"><label for="s9">NESAVANDANA K R</label></div>
+                    <div><input type="checkbox" id="s10"><label for="s10">NIRMAL KUMAR M</label></div>
+                    <div><input type="checkbox" id="s11"><label for="s11">NISHANTH S</label></div>
+                    <div><input type="checkbox" id="s12"><label for="s12">NITHILLA SREE S</label></div>
+                    <div><input type="checkbox" id="s13"><label for="s13">PAUL RAJA I</label></div>
+                    <div><input type="checkbox" id="s14"><label for="s14">PERARASI S</label></div>
+                    <div><input type="checkbox" id="s15"><label for="s15">POOJA SRI B</label></div>
+                    <div><input type="checkbox" id="s16"><label for="s16">POOVARASAN S</label></div>
+                    <div><input type="checkbox" id="s17"><label for="s17">PRABAKAR A</label></div>
+                    <div><input type="checkbox" id="s18"><label for="s18">PRADEEBA V M</label></div>
+                    <div><input type="checkbox" id="s19"><label for="s19">PRANIKA LAKSHMI R</label></div>
+                    <div><input type="checkbox" id="s20"><label for="s20">PRASANNA LAXMI K P</label></div>
+                    <div><input type="checkbox" id="s21"><label for="s21">PRATHAP P</label></div>
+                    <div><input type="checkbox" id="s22"><label for="s22">PRATHIKSHA G P</label></div>
+                    <div><input type="checkbox" id="s23"><label for="s23">PRAVEEN J</label></div>
+                    <div><input type="checkbox" id="s24"><label for="s24">PRAWIN R</label></div>
+                    <div><input type="checkbox" id="s25"><label for="s25">PRISHA V</label></div>
+                    <div><input type="checkbox" id="s26"><label for="s26">PRIYADHARSHINI A</label></div>
+                    <div><input type="checkbox" id="s27"><label for="s27">PRIYANANDAN GIRISH</label></div>
+                    <div><input type="checkbox" id="s28"><label for="s28">RAGUL R</label></div>
+                    <div><input type="checkbox" id="s29"><label for="s29">RAJGURU T</label></div>
+                    <div><input type="checkbox" id="s30"><label for="s30">RAMKUMAR R</label></div>
+                    <div><input type="checkbox" id="s31"><label for="s31">RITHIKA G</label></div>
+                    <div><input type="checkbox" id="s32"><label for="s32">RIYA SHERIN S</label></div>
+                    <div><input type="checkbox" id="s33"><label for="s33">ROSHINI DEVI S</label></div>
+                    <div><input type="checkbox" id="s34"><label for="s34">SADHANA S</label></div>
+                    <div><input type="checkbox" id="s35"><label for="s35">SAFRIN S</label></div>
+                    <div><input type="checkbox" id="s36"><label for="s36">SAIRAGHAVI A C</label></div>
+                    <div><input type="checkbox" id="s37"><label for="s37">SAKTHIVEL S</label></div>
+                    <div><input type="checkbox" id="s38"><label for="s38">SAVITHASRI G</label></div>
+                    <div><input type="checkbox" id="s39"><label for="s39">SHALINI B</label></div>
+                    <div><input type="checkbox" id="s40"><label for="s40">SHANJEETHA N</label></div>
+                    <div><input type="checkbox" id="s41"><label for="s41">SHANMUGAPRIYA S</label></div>
+                    <div><input type="checkbox" id="s42"><label for="s42">SHUNMUGA PRIYA S</label></div>
+                    <div><input type="checkbox" id="s43"><label for="s43">SIVA ADITYA</label></div>
+                    <div><input type="checkbox" id="s44"><label for="s44">SIVASABARINATHAN M</label></div>
+                    <div><input type="checkbox" id="s45"><label for="s45">SOWMIKA P</label></div>
+                    <div><input type="checkbox" id="s46"><label for="s46">SOWMIYA PONNU J</label></div>
+                    <div><input type="checkbox" id="s47"><label for="s47">SRIJAN V E</label></div>
+                    <div><input type="checkbox" id="s48"><label for="s48">SUBA SHREE S</label></div>
+                    <div><input type="checkbox" id="s49"><label for="s49">SUDHARSNA S</label></div>
+                    <div><input type="checkbox" id="s50"><label for="s50">SUGANTHAN S</label></div>
+                    <div><input type="checkbox" id="s51"><label for="s51">SUJITH S</label></div>
+                    <div><input type="checkbox" id="s52"><label for="s52">SUJITHA B</label></div>
+                    <div><input type="checkbox" id="s53"><label for="s53">SWETA R K</label></div>
+                    <div><input type="checkbox" id="s54"><label for="s54">SYATH AFRIDI S</label></div>
+                    <div><input type="checkbox" id="s55"><label for="s55">THENMOZHI P</label></div>
+                    <div><input type="checkbox" id="s56"><label for="s56">VARSHA P</label></div>
+                    <div><input type="checkbox" id="s57"><label for="s57">VASANTHAN M</label></div>
+                    <div><input type="checkbox" id="s58"><label for="s58">VENKATESH S</label></div>
+                    <div><input type="checkbox" id="s59"><label for="s59">VIKASH V</label></div>
+                    <div><input type="checkbox" id="s60"><label for="s60">VINSAN D</label></div>
+                    <div><input type="checkbox" id="s61"><label for="s61">VISHAL M</label></div>
+                    <div><input type="checkbox" id="s62"><label for="s62">VISHALI N</label></div>
+                    <div><input type="checkbox"id="s63"><label for="s63">YOGESHWARAN M</label></div>
+                    <div><input type="checkbox" id="s64"><label for="s64">YUVA BARATHI V</label></div>
+                </div>
+                
+                <div class="select-all-box">
+                    <input type="checkbox" id="select-all">
+                    <label for="select-all">Select All</label>
+                </div>
+                
+                <button class="action-button btn-assign">Assign Selected Students</button>
+                <button class="action-button btn-create">Create New Team</button>
+                <button class="action-button btn-pdf">Generate PDF Report</button>
+            </div>
+            
+            <div class="card">
+                <h2>2. Add New Students</h2>
+                <div class="add-students-form">
+                    <input type="text" placeholder="Enter student's full name">
+                    <button class="btn-add">Add</button>
+                </div>
+                <button class="action-button btn-import">Import from CSV File</button>
+            </div>
+
+        </div>
+
+        <div class="teams-column">
+            <div class="card team-box">
+                <h2>
+                    Team 1
+                    <span class="availability">0/7 AVAILABLE</span>
+                </h2>
+                <p class="no-members">No members yet.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
